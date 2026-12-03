@@ -401,3 +401,6 @@ Every Python project in the portfolio depends on `shared-core`:
 - [Security](docs/security.md) — Secrets handling and trust boundaries
 - [Implementation Plan](docs/implementation_plan.md) — Technical implementation details
 - [Operator Systems Template Starter Reference](docs/migrations/2026-08-12-operator-systems-template-into-operator-shared-core.md) — Documentation-only source mapping, reusable conventions, and archive gate
+---
+
+Built by [Vinícius Raposo](https://fishraposo.github.io) — more work, and contact for fixed-price engagements.
