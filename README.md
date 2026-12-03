@@ -78,17 +78,17 @@ Includes `validate_config()` classmethod that returns a list of issues (field na
 ```python
 from shared_core.database import DatabaseManager, AsyncDatabaseManager, Base, BaseRepository
 
-# Synchronous
+## Synchronous
 db = DatabaseManager(config.DATABASE_URL, pool_size=5, max_overflow=10)
 session = next(db.get_session())
 db.create_tables()
 
-# Async
+## Async
 async_db = AsyncDatabaseManager(config.DATABASE_URL)
 async for session in async_db.get_session():
     ...
 
-# Generic CRUD repository
+## Generic CRUD repository
 class ItemRepository(BaseRepository[Item]):
     pass
 ```
@@ -153,22 +153,22 @@ from shared_core.redis import RedisManager, cache, RedisLock
 
 redis_mgr = RedisManager(config.REDIS_URL)
 
-# Lazy connection
+## Lazy connection
 if redis_mgr.ping():
     redis_mgr.client.set("key", "value")
 
-# Retry connection
+## Retry connection
 redis_mgr.connect(max_retries=3)
 
-# Clean shutdown
+## Clean shutdown
 redis_mgr.close()
 
-# Cache decorator (works for sync and async functions)
+## Cache decorator (works for sync and async functions)
 @cache(redis_mgr, expire=3600, key_prefix="myapp")
 def expensive_computation(x: int) -> str:
     return str(x * 2)
 
-# Distributed lock
+## Distributed lock
 with RedisLock(redis_mgr, "critical-section", expire_seconds=10):
     # Only one worker executes this at a time
     ...
@@ -191,11 +191,11 @@ async with RedisLock(redis_mgr, "critical-section"):
 from shared_core.health import check_health
 
 result = check_health(db_manager, redis_manager, "my-service")
-# {
-#     "status": "healthy",
-#     "service": "my-service",
-#     "dependencies": {"database": "online", "redis": "online"}
-# }
+## {
+##     "status": "healthy",
+##     "service": "my-service",
+##     "dependencies": {"database": "online", "redis": "online"}
+## }
 ```
 
 Runs `SELECT 1` against the database and pings Redis. Returns `"healthy"` or `"degraded"` with per-dependency status.
@@ -227,7 +227,7 @@ factory = LLMClientFactory(
 )
 
 response = await factory.generate_openai("gpt-4o-mini", "Hello!")
-# LLMResponse(text="...", model="...", prompt_tokens=5, completion_tokens=3, ...)
+## LLMResponse(text="...", model="...", prompt_tokens=5, completion_tokens=3, ...)
 
 cost = estimate_llm_cost("gpt-4o-mini", prompt_tokens=100, completion_tokens=50)
 mock_response = await factory.generate_mock("gpt-4o", "test prompt")
@@ -258,7 +258,7 @@ from shared_core.metrics import MetricsRegistry, MetricsMiddleware
 metrics = MetricsRegistry("my-service")
 app.add_middleware(MetricsMiddleware, registry=metrics)
 
-# Expose Prometheus scrape endpoint
+## Expose Prometheus scrape endpoint
 @app.get("/metrics")(metrics_endpoint(metrics))
 ```
 
